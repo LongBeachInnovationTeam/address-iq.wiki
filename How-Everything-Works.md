@@ -75,4 +75,4 @@ Note: in the Long Beach deployment configuration, these variables are set in clb
 # Learning Resources
 
 * ["Try Git" Interactive Tutorial](https://try.github.io/levels/1/challenges/1)
-* [The Official Flask tutorial](http://flask.pocoo.org/docs/0.10/tutorial/#tutorial)
+* [The Official Flask Tutorial](http://flask.pocoo.org/docs/0.10/tutorial/#tutorial)
