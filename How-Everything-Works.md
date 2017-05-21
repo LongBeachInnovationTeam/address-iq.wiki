@@ -30,7 +30,6 @@ The following should be enough information to set you up with a local version of
 * **Install [PostgreSQL](http://www.postgresql.org/).** If using a Mac OS or Linux, [click here](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md) for a tutorial on setting up PostgreSQL. If you are on Mac OS, you can easily get started with PostgreSQL using [Postgres.app](https://postgresapp.com/). On Windows, [this link](http://www.postgresql.org/download/windows/) appears to be your best bet.
 * **Setup a virtualenv.** [These instructions](https://github.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) set you up with the pre-requisites for a virtualenv and explain why it is valuable. It is also recommended to use [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/), a set of extensions to virtualenv. Later instructions will assume that you are using virtualenvwrapper.
 * Set your **environment variables** per the following [section](#environment-variables).
-* Install python dependencies `pip install -r requirements.txt`. 
 
 #### Anaconda/Miniconda Users
 
@@ -39,7 +38,6 @@ Of course you can use Anaconda or Miniconda instead of using virtualenv if you a
 * Create a new environment, e.g. `conda create --name address-iq python=2.7 anaconda`.
 * Define the [following environment variables](#environment-variables) using [conda saved environment variables](https://conda.io/docs/using/envs.html#saved-environment-variables).
 * Activate your environment, e.g. `source activate address-iq`.
-* Install python dependencies `pip install -r requirements.txt`.
 
 ### Creating the AddressIQ Database
 
@@ -48,6 +46,7 @@ Of course you can use Anaconda or Miniconda instead of using virtualenv if you a
 
 ### Running the Application
 
+* If you haven't already, install python dependencies by running `pip install -r requirements.txt`. 
 * Run `python generate_data.py` a few times to generate sample data in your database.
 * Run `cat setup_standardized_addresses.sql | psql $DATABASE_URL` to run the script that standardizes addresses.
 * Run `python count_calls_for_service.py` to pre-process data for the browse page.
