@@ -39,6 +39,7 @@ Of course you can use Anaconda or Miniconda instead of using virtualenv if you a
 * Create a new environment, e.g. `conda create --name address-iq python=2.7 anaconda`.
 * Define the [following environment variables](#environment-variables) using [conda saved environment variables](https://conda.io/docs/using/envs.html#saved-environment-variables).
 * Activate your environment, e.g. `source activate address-iq`.
+* Install python dependencies `pip install -r requirements.txt`.
 
 ### Creating the AddressIQ Database
 
