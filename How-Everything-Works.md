@@ -42,7 +42,7 @@ Of course you can use Anaconda or Miniconda instead of using virtualenv if you a
 
 ### Creating the AddressIQ Database
 
-* Create a schema named address_iq `CREATE DATABASE address_iq;`.
+* Create a PostgreSQL database named address_iq `createdb address_iq`.
 * Run the [alembic](http://alembic.zzzcomputing.com/en/latest/) database migrations `alembic upgrade head`.
 
 ### Running the Application
