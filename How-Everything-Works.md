@@ -1,6 +1,5 @@
 _Note: This is a living document, and it's encouraged to add to this as problems arise / new things are added._
 
-
 # General
 
 AddressIQ is a web application built primarily using [Python](http://python.org) and [PostgreSQL](http://www.postgresql.org/). The codebase uses the Flask web development framework throughout. Two other key libraries are [psycopg2](http://initd.org/psycopg/) and [sqlalchemy](http://www.sqlalchemy.org/), which together provide the interface to the Postgres database. 
@@ -21,19 +20,36 @@ Below are some resources for help in using git and GitHub:
 * [GitHub for Mac](https://mac.github.com/) 
 * [Pro Git](http://git-scm.com/book/en/v2) book
 
-## Local Version: 
+## Local Version
 
-The following should be enough information to set you up with a local version of AddressIQ that can be used in development. AddressIQ was built on Macs originally, but the same principles used should apply to these instructions on other platforms - particularly Unix-based ones.
+The following should be enough information to set you up with a local version of AddressIQ that can be used in development. AddressIQ was originally developed using Mac OS X, but the same principles used should apply to these instructions on other platforms - particularly Unix-based ones.
 
-Steps:
+### Recommended Python Development environment
 
 * **Install [Python 2.7](https://www.python.org/downloads/).** You can use the preceding link to find downloads, or install it using your favorite package manager (i.e., [Homebrew](https://github.com/Homebrew/homebrew) for OS X, `yum` or `apt-get` for Linux systems).
-* **Install [PostgreSQL](http://www.postgresql.org/).** If using a Mac or Linux, [click here](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md) for a tutorial on setting up PostgreSQL. On Windows, [this link](http://www.postgresql.org/download/windows/) appears to be your best bet.
+* **Install [PostgreSQL](http://www.postgresql.org/).** If using a Mac OS or Linux, [click here](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md) for a tutorial on setting up PostgreSQL. If you are on Mac OS, you can easily get started with PostgreSQL using [Postgres.app](https://postgresapp.com/). On Windows, [this link](http://www.postgresql.org/download/windows/) appears to be your best bet.
 * **Setup a virtualenv.** [These instructions](https://github.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) set you up with the pre-requisites for a virtualenv and explain why it is valuable. It is also recommended to use [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/), a set of extensions to virtualenv. Later instructions will assume that you are using virtualenvwrapper.
-* Set your **environment variables** per the following section. 
-* Run `python generate_data.py` 2-5 times to generate sample data in your database.
+* Set your **environment variables** per the following [section](#environment-variables).
+
+#### Anaconda/Miniconda Users
+
+Of course you can use Anaconda or Miniconda instead of using virtualenv if you are more comfortable in that environment:
+
+* Create a new environment, e.g. `conda create --name address-iq python=2.7 anaconda`.
+* Define the [following environment variables](#environment-variables) using [conda saved environment variables](https://conda.io/docs/using/envs.html#saved-environment-variables).
+* Activate your environment, e.g. `source activate address-iq`.
+
+### Creating the AddressIQ Database
+
+* Create a schema named address_iq `CREATE DATABASE address_iq;`.
+* Run the [alembic](http://alembic.zzzcomputing.com/en/latest/) database migrations `alembic upgrade head`.
+
+### Running the Application
+
+* Install dependencies `pip install -r requirements.txt`. 
+* Run `python generate_data.py` a few times to generate sample data in your database.
 * Run `cat setup_standardized_addresses.sql | psql $DATABASE_URL` to run the script that standardizes addresses.
-* Run `python count_calls_for_service.py` to process data for the browse page.
+* Run `python count_calls_for_service.py` to pre-process data for the browse page.
 * Run `python app.py` to run the development version of the server.
 * Visit 'http://localhost:5000' to view your local version of the page.
 
@@ -54,9 +70,9 @@ These can either be manually exported, or added to a postactivate file if using 
 * **GOOGLE_CLIENT_EMAIL**: This is the client email for a Google Drive service account.
 * **GOOGLE_SPREADSHEET_ID**: This is the spreadsheet id for the spreadsheet used to control authorization.
 
-Note: in the Long Beach configuration, these variables are set in clb_config.py rather than as environment variables.
+Note: in the Long Beach deployment configuration, these variables are set in clb_config.py rather than as environment variables.
 
-# Best Resources
+# Learning Resources
 
-* [Try Git](https://try.github.io/levels/1/challenges/1)
-* [Flask/Virtualenvwrapper Mega-Tutorial](http://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world)
+* ["Try Git" Interactive Tutorial](https://try.github.io/levels/1/challenges/1)
+* [The official Flask tutorial](http://flask.pocoo.org/docs/0.10/tutorial/#tutorial)
