@@ -35,7 +35,7 @@ The following should be enough information to set you up with a local version of
 
 Of course you can use Anaconda or Miniconda instead of using virtualenv if you are more comfortable in that environment:
 
-* Create a new environment, e.g. `conda create --name address-iq python=2.7 anaconda`.
+* Create a new environment, e.g. `conda create --name address-iq python=2.7`.
 * Define the [following environment variables](#environment-variables) using [conda saved environment variables](https://conda.io/docs/using/envs.html#saved-environment-variables).
 * Activate your environment, e.g. `source activate address-iq`.
 
