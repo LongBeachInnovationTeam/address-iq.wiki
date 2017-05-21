@@ -72,7 +72,7 @@ These can either be manually exported, or added to a postactivate file if using 
 
 Note: in the Long Beach deployment configuration, these variables are set in clb_config.py rather than as environment variables.
 
-# Learning Resources
+# Additional Resources
 
 * ["Try Git" Interactive Tutorial](https://try.github.io/levels/1/challenges/1)
 * [The Official Flask Tutorial](http://flask.pocoo.org/docs/0.10/tutorial/#tutorial)
