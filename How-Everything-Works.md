@@ -50,6 +50,7 @@ Of course you can use Anaconda or Miniconda instead of using virtualenv if you a
 * Run `python generate_data.py` a few times to generate sample data in your database.
 * Run `cat setup_standardized_addresses.sql | psql $DATABASE_URL` to run the script that standardizes addresses.
 * Run `python count_calls_for_service.py` to pre-process data for the browse page.
+* Before running the app, make sure everything works by running tests `python tests.py`.
 * Run `python app.py` to run the development version of the server.
 * Visit 'http://localhost:5000' to view your local version of the page.
 
